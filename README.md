@@ -75,4 +75,4 @@ This job enables append-only file (AOF) persistence by default. Data survives co
 
 ## License
 
-MIT
+MPL 2.0
