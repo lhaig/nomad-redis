@@ -73,12 +73,28 @@ job "redis" {
       mode     = "delay"
     }
 
+    # A null static port is rejected by Nomad and Wander, so the static and
+    # dynamic forms are two conditional blocks.
     network {
       mode = "bridge"
 
-      port "redis" {
-        static = var.port > 0 ? var.port : null
-        to     = 6379
+      dynamic "port" {
+        for_each = var.port > 0 ? [1] : []
+        labels   = ["redis"]
+
+        content {
+          static = var.port
+          to     = 6379
+        }
+      }
+
+      dynamic "port" {
+        for_each = var.port > 0 ? [] : [1]
+        labels   = ["redis"]
+
+        content {
+          to = 6379
+        }
       }
     }
 

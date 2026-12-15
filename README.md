@@ -13,7 +13,7 @@ This job deploys [Redis](https://redis.io/) as a service job on Nomad. It includ
 ## Usage
 
 ```bash
-nomad job run redis.nomad.hcl
+nomad job run nomad-redis.nomad.hcl
 ```
 
 With custom variables:
@@ -22,7 +22,7 @@ With custom variables:
 nomad job run \
   -var="memory=512" \
   -var="maxmemory=400mb" \
-  redis.nomad.hcl
+  nomad-redis.nomad.hcl
 ```
 
 ## Variables
